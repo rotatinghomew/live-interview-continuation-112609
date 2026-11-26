@@ -1,0 +1,75 @@
+{
+  "sessions": [
+    {
+      "id": "round-3",
+      "candidate": "candidate-3",
+      "host": "host-1",
+      "assessors": [
+        "reviewer-2"
+      ],
+      "required": [
+        "candidate-3",
+        "reviewer-2",
+        "interpreter-1"
+      ],
+      "segments": [
+        "q3",
+        "q8"
+      ]
+    },
+    {
+      "id": "round-4",
+      "candidate": "candidate-4",
+      "host": "host-2",
+      "assessors": [
+        "reviewer-3"
+      ],
+      "required": [
+        "candidate-4",
+        "reviewer-3"
+      ],
+      "segments": [
+        "q3",
+        "q8"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q3",
+      "ability": "排障沟通",
+      "seconds": 120,
+      "reentry_allowed": true,
+      "substitute": "q3b"
+    },
+    {
+      "id": "q3b",
+      "ability": "排障沟通",
+      "seconds": 120,
+      "reentry_allowed": true,
+      "substitute": null
+    },
+    {
+      "id": "q8",
+      "ability": "设备交接",
+      "seconds": 90,
+      "reentry_allowed": false,
+      "substitute": "q8b"
+    },
+    {
+      "id": "q8b",
+      "ability": "设备交接",
+      "seconds": 90,
+      "reentry_allowed": true,
+      "substitute": null
+    }
+  ],
+  "adjustments": [
+    {
+      "session": "round-3",
+      "segment": "q3",
+      "approved_extra_seconds": 45,
+      "approved_by": "host-1"
+    }
+  ]
+}

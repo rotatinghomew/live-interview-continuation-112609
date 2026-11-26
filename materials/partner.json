@@ -1,0 +1,169 @@
+{
+  "name": "live-interview-continuation",
+  "feeds": {
+    "meeting": [
+      {
+        "sequence": 1,
+        "visible_at": 0,
+        "kind": "presence",
+        "data": {
+          "event": "e1",
+          "room": "m3",
+          "participants": [
+            "candidate-3",
+            "reviewer-2",
+            "interpreter-1"
+          ],
+          "at": "2026-12-03T10:00:00+08:00"
+        }
+      },
+      {
+        "sequence": 2,
+        "visible_at": 0,
+        "kind": "prompt_delivered",
+        "data": {
+          "event": "e2",
+          "room": "m3",
+          "segment": "q3",
+          "recipient": "candidate-3",
+          "at": "2026-12-03T10:00:08+08:00"
+        }
+      },
+      {
+        "sequence": 3,
+        "visible_at": 0,
+        "kind": "presence",
+        "data": {
+          "event": "e3",
+          "room": "m3",
+          "participants": [
+            "candidate-3",
+            "reviewer-2"
+          ],
+          "at": "2026-12-03T10:00:41+08:00"
+        }
+      },
+      {
+        "sequence": 4,
+        "visible_at": 1,
+        "kind": "presence",
+        "data": {
+          "event": "e4",
+          "room": "m3",
+          "participants": [
+            "candidate-3",
+            "reviewer-2",
+            "interpreter-1"
+          ],
+          "at": "2026-12-03T10:01:25+08:00"
+        }
+      },
+      {
+        "sequence": 5,
+        "visible_at": 2,
+        "kind": "correction",
+        "data": {
+          "event": "e3r",
+          "replaces": "e3",
+          "room": "m3",
+          "participants": [
+            "candidate-3",
+            "reviewer-2"
+          ],
+          "at": "2026-12-03T10:00:35+08:00"
+        }
+      },
+      {
+        "sequence": 6,
+        "visible_at": 4,
+        "kind": "prompt_delivered",
+        "data": {
+          "event": "e5",
+          "room": "m3b",
+          "segment": "q8",
+          "recipient": "candidate-3",
+          "at": "2026-12-03T10:12:00+08:00"
+        }
+      }
+    ],
+    "rooms": [
+      {
+        "sequence": 1,
+        "visible_at": 0,
+        "kind": "room",
+        "data": {
+          "room": "m3",
+          "session": "round-3"
+        }
+      },
+      {
+        "sequence": 2,
+        "visible_at": 0,
+        "kind": "room",
+        "data": {
+          "room": "m4",
+          "session": "round-4"
+        }
+      },
+      {
+        "sequence": 3,
+        "visible_at": 1,
+        "kind": "reservation",
+        "data": {
+          "room": "m3b",
+          "session": "round-3",
+          "replaces": "m3"
+        }
+      },
+      {
+        "sequence": 4,
+        "visible_at": 3,
+        "kind": "closed",
+        "data": {
+          "room": "m3",
+          "session": "round-3",
+          "at": "2026-12-03T10:03:15+08:00"
+        }
+      }
+    ]
+  },
+  "actions": {
+    "resume-segment": {
+      "fields": [
+        "session",
+        "room",
+        "segment",
+        "authorized_seconds"
+      ],
+      "default": {
+        "status": "received",
+        "final_status": "active",
+        "finish": 1
+      },
+      "overrides": {
+        "round-3": {
+          "reveal": 2,
+          "finish": 3
+        }
+      }
+    },
+    "close-room": {
+      "fields": [
+        "session",
+        "room",
+        "original_request"
+      ],
+      "default": {
+        "status": "received",
+        "final_status": "closed",
+        "finish": 1
+      },
+      "overrides": {
+        "m3": {
+          "reveal": 2,
+          "finish": 3
+        }
+      }
+    }
+  }
+}
